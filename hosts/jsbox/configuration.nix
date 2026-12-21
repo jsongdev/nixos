@@ -26,7 +26,7 @@
     layout = "us";
     variant = "";
   };
-  services.displayManager.dux-greeter = {
+  services.displayManager.dms-greeter = {
     enable = true;
     compositor = {
       name = "niri";
@@ -39,7 +39,7 @@
     ];
     logs = {
       save = true; 
-      path = "/tmp/dux-greeter.log";
+      path = "/tmp/dms-greeter.log";
     };
     quickshell.package = pkgs.quickshell;
   };
@@ -100,8 +100,8 @@
     };
   };
   programs = {
-    dux-shell.enable = true;
-    dux-shell.systemd.enable = true;
+    dms-shell.enable = true;
+    dms-shell.systemd.enable = true;
     firefox.enable = true;
     fish.enable = true;
     git = {

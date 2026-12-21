@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    septabee.url = "github:Ap6661/septabee-flake";
   };
 
   outputs = { self, nixpkgs, ... } @inputs: {
@@ -18,5 +19,6 @@
       modules = [
         ./hosts/jstop/configuration.nix
       ];
+    };
   };
 }

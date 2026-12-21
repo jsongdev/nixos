@@ -22,9 +22,11 @@
     kdePackages.kolourpaint # mspaint
     nicotine-plus # music downloading
     onlyoffice-desktopeditors # office
+    picard # music organizer
     pipes # funny pipes
     strawberry # music player
     spotify # music
+    spotdl # torrent
     vesktop # discord
   ];
 }
