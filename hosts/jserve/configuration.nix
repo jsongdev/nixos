@@ -11,12 +11,6 @@
 
   networking.hostName = "jserve";
 
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  networking.networkmanager.enable = true;
-
   time.timeZone = "America/Toronto";
 
   i18n.defaultLocale = "en_US.UTF-8";
@@ -57,10 +51,17 @@
   services.openssh.enable = true;
   services.openssh.settings.PasswordAuthentication = true;
 
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
+  networking.networkmanager.enable = true;
+  services.tailscale.enable = true;
+  networking.nftables.enable = true;
+  networking.firewall = {
+    enable = true;
+    trustedInterfaces = [ config.services.tailscale.interfaceName ];
+    allowedUDPPorts = [ config.services.tailscale.port ];
+  };
+  systemd.services.tailscaled.serviceConfig.Environment = [ 
+    "TS_DEBUG_FIREWALL_MODE=nftables" 
+  ];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
   system.stateVersion = "26.05"; # Did you read the comment?
