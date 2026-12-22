@@ -40,10 +40,17 @@
       enable = true;
       flake = "/home/jsong/nixos";
     };
+    
+    git = {
+      enable = true;
+      config = [
+        { user.email = "song.johan.2007@gmail.com"; }
+        { user.name = "jsdev"; }
+      ];
+    };
   };
 
   environment.systemPackages = with pkgs; [
-    git
     neovim
   ];
 
