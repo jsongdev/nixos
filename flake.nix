@@ -2,6 +2,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     septabee.url = "github:Ap6661/septabee-flake";
+    nix-tmodloader.url = "github:andOrlando/nix-tmodloader";
   };
 
   outputs = { self, nixpkgs, ... } @inputs: {
