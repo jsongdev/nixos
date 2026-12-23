@@ -10,6 +10,15 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "jserve";
+  networking.hostId = "bfefec7a";
+  boot.supportedFilesystems = [ "zfs" ];
+  boot.zfs.extraPools = [ "poly" ];
+
+  services.zfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    pools = [ "poly" ];
+  };
 
   time.timeZone = "America/Toronto";
 
@@ -45,6 +54,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    beets
     neovim
   ];
 
@@ -58,11 +68,35 @@
     enable = true;
     trustedInterfaces = [ config.services.tailscale.interfaceName ];
     allowedUDPPorts = [ config.services.tailscale.port ];
+    allowedTCPPorts = [ 80 443 ];
   };
   systemd.services.tailscaled.serviceConfig.Environment = [ 
     "TS_DEBUG_FIREWALL_MODE=nftables" 
   ];
 
+  services.navidrome = {
+    enable = true;
+    openFirewall = false;
+    settings = {
+      Address = "127.0.0.1";
+      Port = 4533;
+      MusicFolder = "/poly/media/music";
+    };
+  };
+  users.users.navidrome.extraGroups = [ "users" ];
+
+  services.cloudflared = {
+    enable = true;
+    tunnels = {
+      "9d7176df-d7a0-454e-ab77-1482ba0b4e8e" = {
+        credentialsFile = "/etc/cloudflared/9d7176df-d7a0-454e-ab77-1482ba0b4e8e.json";
+        ingress = {
+          "music.jsong.dev" = "http://127.0.0.1:4533";
+        };
+        default = "http_status:404";
+      };
+    };
+  };
   nix.settings.experimental-features = ["nix-command" "flakes"];
   system.stateVersion = "26.05"; # Did you read the comment?
 
