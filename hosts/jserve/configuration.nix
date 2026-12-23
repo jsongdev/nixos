@@ -3,6 +3,7 @@
 {
   imports =
     [
+      inputs.nix-tmodloader.nixosModules.tmodloader.nix
       ./hardware-configuration.nix
     ];
 
