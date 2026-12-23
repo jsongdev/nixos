@@ -97,6 +97,28 @@
       };
     };
   };
+
+#======================================Games=======================================
+services.tmodloader = {
+  enable = true;
+  servers.fargosserver = {
+    enable = true;
+    install = [
+      2669644269 # Boss Checklist
+      2570931073 # Fargo's Mutant Mod
+      2815540735 # Fargo's Souls: Returnal
+      2599842771 # AlchemistNPC Lite
+      2563309347 # Magic Storage
+      2908170107 # SerousCommonLib (Magic Storage dep)
+      2831752947 # LuiAFK Reborn
+      2565639705 # Ore Excavator (VeinMiner)
+      2619954303 # Recipe Browser
+      2707400823 # Auto Reforge
+    ];
+  };
+};
+#==================================================================================
+
   nix.settings.experimental-features = ["nix-command" "flakes"];
   system.stateVersion = "26.05"; # Did you read the comment?
 
