@@ -118,7 +118,13 @@
     };
     obs-studio.enable = true;
   };
-  #environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+  services.tailscale.enable = true;
+  networking.nftables.enable = true;
+  networking.firewall = {
+    enable = true;
+    trustedInterfaces = [ config.services.tailscale.interfaceName ];
+    allowedUDPPorts = [ config.services.tailscale.port ];
+  };
   environment.systemPackages = with pkgs; [
     brightnessctl # ctl for adjusting brightness
     btop # event viewer
