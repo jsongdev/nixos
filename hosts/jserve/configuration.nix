@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
   imports =
@@ -32,7 +32,7 @@
   users.users."jsong" = {
     isNormalUser = true;
     description = "Joanne Song";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "users" ];
     packages = with pkgs; [];
   };
 
@@ -55,6 +55,8 @@
 
   environment.systemPackages = with pkgs; [
     beets
+    chromaprint
+    ffmpeg
     neovim
   ];
 
@@ -74,17 +76,6 @@
     "TS_DEBUG_FIREWALL_MODE=nftables" 
   ];
 
-  services.navidrome = {
-    enable = true;
-    openFirewall = false;
-    settings = {
-      Address = "127.0.0.1";
-      Port = 4533;
-      MusicFolder = "/poly/media/music";
-    };
-  };
-  users.users.navidrome.extraGroups = [ "users" ];
-
   services.cloudflared = {
     enable = true;
     tunnels = {
@@ -92,11 +83,66 @@
         credentialsFile = "/etc/cloudflared/9d7176df-d7a0-454e-ab77-1482ba0b4e8e.json";
         ingress = {
           "music.jsong.dev" = "http://127.0.0.1:4533";
+	  "www.jsong.dev" = "http://127.0.0.1:80";
+	  "jsong.dev" = "http://127.0.0.1:80";
+	  "slskd.jsong.dev" = "http://127.0.0.1:5030";
         };
         default = "http_status:404";
       };
     };
   };
+  
+  services.navidrome = {
+    enable = true;
+    openFirewall = false;
+    settings = {
+      Address = "127.0.0.1";
+      Port = 4533;
+      MusicFolder = "/poly/media";
+      PurgeMissing = "always";
+    };
+  };
+  
+  services.slskd = {
+    enable = true;
+
+    environmentFile = "/etc/slskd.env";
+    openFirewall = true;
+    settings = {
+      directories = {
+        downloads = "/poly/media/music_unsorted";
+        incomplete = "/var/lib/slskd/incomplete";
+      };
+      shares = {
+        directories = [
+          "/poly/media/music"
+        ];
+      };
+      web = {
+        port = 5030;
+        ip_address = "127.0.0.1";
+      };
+    };
+  };
+systemd.services.slskd.serviceConfig.UMask = "0002";
+  services.caddy = {
+    enable = true;
+    virtualHosts."http://jsong.dev, http://www.jsong.dev" = {
+      extraConfig = ''
+        encode gzip
+	root * /var/www/website
+	file_server
+	'';
+    };
+  };
+  users.users.navidrome.extraGroups = [ "users" ];
+  users.users.slskd.extraGroups = [ "users" ];
+
+  systemd.tmpfiles.rules = [
+    "d /poly/media/music_unsorted 2775 jsong users -"
+    "d /poly/media/music          2775 jsong users -"
+  ];
+
   nix.settings.experimental-features = ["nix-command" "flakes"];
   system.stateVersion = "26.05"; # Did you read the comment?
 
