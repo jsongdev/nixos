@@ -13,7 +13,7 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  networking.hostName = "jsbox";
+  networking.hostName = "jstop";
   networking.networkmanager.enable = true;
   time.timeZone = "America/Toronto";
   i18n.defaultLocale = "en_CA.UTF-8";
@@ -110,6 +110,7 @@
     obs-studio.enable = true;
   };
   #environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+  services.tailscale.enable = true;
   environment.systemPackages = with pkgs; [
     brightnessctl
     btop
@@ -137,7 +138,6 @@
         }
       )
     )
-    fuse2
     gparted
     greetd
     heroic
