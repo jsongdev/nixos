@@ -55,7 +55,7 @@
 
   environment.systemPackages = with pkgs; [
     beets
-    chromaprint
+    spotd
     ffmpeg
     neovim
   ];
@@ -70,7 +70,7 @@
     enable = true;
     trustedInterfaces = [ config.services.tailscale.interfaceName ];
     allowedUDPPorts = [ config.services.tailscale.port ];
-    allowedTCPPorts = [ 80 443 ];
+    allowedTCPPorts = [ 80 443 50300 ];
   };
   systemd.services.tailscaled.serviceConfig.Environment = [ 
     "TS_DEBUG_FIREWALL_MODE=nftables" 
