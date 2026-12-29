@@ -27,6 +27,7 @@
     strawberry # music player
     spotify # music
     spotdl # torrent
+    supersonic # navidrome
     vesktop # discord
   ];
 }

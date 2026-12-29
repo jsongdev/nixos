@@ -6,6 +6,7 @@
     appimage-run # appimage helper (for olympus mainly)
     dotnet-sdk # .net
     gcc # c
+    godot # godot
     jdk # java
     love # lua love2d
     lmms # music

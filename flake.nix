@@ -14,11 +14,20 @@
     };
     
     nixosConfigurations.jstop = nixpkgs.lib.nixosSystem {
-      system = "x84-64-linux";
+      system = "x84_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
         ./hosts/jstop/configuration.nix
       ];
     };
+
+    nixosConfigurations.jserve = nixpkgs.lib.nixosSystem {
+      system = "x84_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        ./hosts/jserve/configuration.nix
+      ];
+    };
+
   };
 }
