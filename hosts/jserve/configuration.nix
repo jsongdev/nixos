@@ -4,6 +4,7 @@
   imports =
     [ 
       ./hardware-configuration.nix
+      ../../system-packages.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -55,10 +56,7 @@
 
   environment.systemPackages = with pkgs; [
     beets
-    spotdl
-    ffmpeg
     yt-dlp
-    neovim
   ];
 
   services.openssh.enable = true;

@@ -4,9 +4,8 @@
   imports =
     [
       ./hardware-configuration.nix
-      ./dev.nix
-      ./apps.nix
-      ./games.nix
+      ../../user-packages.nix
+      ./packages.nix
       ./steam.nix
     ];
 
@@ -20,8 +19,6 @@
   time.timeZone = "America/Toronto";
   i18n.defaultLocale = "en_CA.UTF-8";
 
-  #services.xserver.enable = true;
-  #services.xserver.libinput.enable = false;
   services.xserver.xkb = {
     layout = "us";
     variant = "";
@@ -126,45 +123,6 @@
     allowedUDPPorts = [ config.services.tailscale.port ];
   };
   environment.systemPackages = with pkgs; [
-    brightnessctl # ctl for adjusting brightness
-    btop # event viewer
-    feh # image viewer
-    (
-      let
-        base = pkgs.appimageTools.defaultFhsEnvArgs;
-      in
-      pkgs.buildFHSEnv (
-        base
-        // {
-          name = "fhs";
-          targetPkgs =
-            pkgs:
-            (base.targetPkgs pkgs)
-            ++ (with pkgs; [
-              pkg-config
-            ]);
-          profile = "export FHS=1";
-          runScript = "fish";
-          extraOutputsToInstall = [ "dev" ];
-        }
-      )
-    )
-    ffmpeg # encoder
-    gparted # login daemon
-    greetd # disk partition tool
-    kitty # main terminal
-    nautilus # file explorer
-    playerctl # media playing util
-    proton-vpn # vpn
-    qt6.qtimageformats # for nautilus
-    starship # terminal prompt
-    udiskie # disk mounting util
-    unzip # unzip util 
-    vidcutter # vid cutter
-    vlc # vid player
-    wev # for wayland
-    wezterm # alternate terminal
-    xwayland-satellite # oldPkgs.xwayland-satellite
   ];
   nix.settings.experimental-features = ["nix-command" "flakes"];
   system.stateVersion = "26.05"; #Don't Touch

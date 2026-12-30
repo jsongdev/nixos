@@ -4,8 +4,8 @@
   imports =
     [
       ./hardware-configuration.nix
+      ../../user-packages.nix
       ./steam.nix
-      ./dev.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -88,6 +88,7 @@
 
   fonts.packages = with pkgs; [
     nerd-fonts.fira-mono
+    nerd-fonts.fira-code
   ];
 
   programs = {
@@ -109,60 +110,7 @@
     };
     obs-studio.enable = true;
   };
-  #environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
   services.tailscale.enable = true;
-  environment.systemPackages = with pkgs; [
-    brightnessctl
-    btop
-    cava
-    cmatrix
-    fastfetch
-    feh
-    (
-      let
-        base = pkgs.appimageTools.defaultFhsEnvArgs;
-      in
-      pkgs.buildFHSEnv (
-        base
-        // {
-          name = "fhs";
-          targetPkgs =
-            pkgs:
-            (base.targetPkgs pkgs)
-            ++ (with pkgs; [
-              pkg-config
-            ]);
-          profile = "export FHS=1";
-          runScript = "fish";
-          extraOutputsToInstall = [ "dev" ];
-        }
-      )
-    )
-    gparted
-    greetd
-    heroic
-    hyfetch
-    jdk
-    kdePackages.kolourpaint
-    kitty
-    krita
-    lumafly
-    nautilus
-    olympus
-    onlyoffice-desktopeditors
-    pipes
-    playerctl
-    prismlauncher
-    qt6.qtimageformats
-    spotify-player
-    udiskie
-    unzip
-    vesktop
-    wev
-    wezterm
-    wget
-    xwayland-satellite
-  ];
   nix.settings.experimental-features = ["nix-command" "flakes"];
   system.stateVersion = "26.05"; #Don't Touch
 }
