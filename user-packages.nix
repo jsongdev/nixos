@@ -34,7 +34,8 @@
     )
     gparted # login daemon
     greetd # disk partition tool
-    kitty # main terminal
+    kitty # terminal
+    kitty.terminfo # with color info
     nautilus # file explorer
     playerctl # media playing util
     qt6.qtimageformats # for nautilus

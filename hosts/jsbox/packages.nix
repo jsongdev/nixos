@@ -16,5 +16,6 @@
   environment.systemPackages = with pkgs; [
     nicotine-plus # music downloading
     strawberry # music player
+    spotify # music
   ];
 }
