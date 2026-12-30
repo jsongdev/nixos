@@ -51,20 +51,13 @@
         { user.name = "jsdev"; }
       ];
     };
-    yt-dlp = {
-      enable = true;
-      settings = {
-     	P = "/poly/media/music_unsorted";
-	embed-metadata = true;
-	embed-thumbnail = true;
-      };
-    };
   };
 
   environment.systemPackages = with pkgs; [
     beets
     spotdl
     ffmpeg
+    yt-dlp
     neovim
   ];
 
