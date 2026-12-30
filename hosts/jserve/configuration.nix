@@ -47,15 +47,23 @@
     git = {
       enable = true;
       config = [
-        { user.email = "song.johan.2007@gmail.com"; }
+        { user.email = "joannesong00@gmail.com"; }
         { user.name = "jsdev"; }
       ];
+    };
+    yt-dlp = {
+      enable = true;
+      settings = {
+     	P = "/poly/media/music_unsorted";
+	embed-metadata = true;
+	embed-thumbnail = true;
+      };
     };
   };
 
   environment.systemPackages = with pkgs; [
     beets
-    spotd
+    spotdl
     ffmpeg
     neovim
   ];
@@ -73,7 +81,8 @@
     allowedTCPPorts = [ 80 443 50300 ];
   };
   systemd.services.tailscaled.serviceConfig.Environment = [ 
-    "TS_DEBUG_FIREWALL_MODE=nftables" 
+    "TS_DEBUG_
+    FIREWALL_MODE=nftables" 
   ];
 
   services.cloudflared = {
