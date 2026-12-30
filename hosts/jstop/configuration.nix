@@ -4,7 +4,7 @@
   imports =
     [
       ./hardware-configuration.nix
-      ../../common-packages.nix
+      ../../user-packages.nix
       ./steam.nix
     ];
 
