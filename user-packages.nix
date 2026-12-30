@@ -2,6 +2,11 @@
 
 {
 
+  imports =
+    [
+      ./system-packages.nix
+    ];
+
   environment.systemPackages = with pkgs; [
     # System
     brightnessctl # ctl for adjusting brightness
