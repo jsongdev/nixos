@@ -4,7 +4,7 @@
   imports =
     [ 
       ./hardware-configuration.nix
-      ../system-packages.nix
+      ../../system-packages.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
