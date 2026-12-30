@@ -98,7 +98,7 @@
     git = {
       enable = true;
       config = [
-        { user.email = "song.johan.2007@gmail.com"; }
+        { user.email = "joannesong00@gmail.com"; }
         { user.name = "jsdev"; }
       ];
     };
