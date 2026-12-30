@@ -63,9 +63,6 @@
 
   environment.systemPackages = with pkgs; [
     beets
-    spotdl
-    ffmpeg
-    neovim
   ];
 
   services.openssh.enable = true;
