@@ -14,8 +14,11 @@
   };
   
   environment.systemPackages = with pkgs; [
+    eden # switch 1 emulator
     nicotine-plus # music downloading
+    osu-lazer # ...
     strawberry # music player
     spotify # music
+    wine # windows wrapper
   ];
 }
