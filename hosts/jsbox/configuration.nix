@@ -103,10 +103,6 @@
     fish.enable = true;
     git = {
       enable = true;
-      config = [
-        { user.email = "joannesong00@gmail.com"; }
-        { user.name = "jsdev"; }
-      ];
     };
     niri.enable = true;
     nh = {

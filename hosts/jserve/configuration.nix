@@ -47,10 +47,6 @@
     
     git = {
       enable = true;
-      config = [
-        { user.email = "joannesong00@gmail.com"; }
-        { user.name = "jsdev"; }
-      ];
     };
   };
 
@@ -91,7 +87,10 @@
       };
     };
   };
-  
+  services.vaultwarden = {
+    enabled = true;
+
+  };
   services.navidrome = {
     enable = true;
     openFirewall = false;
